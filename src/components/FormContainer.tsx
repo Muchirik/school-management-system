@@ -60,6 +60,22 @@ const FormContainer = async ({ table, type, data, id }: FormContainerProps) => {
         });
         relatedData = { classes: studentClasses, grades: studentGrades };
         break;
+        // do the same for parents, lessons, exams, assignments, results, attendance, events, announcements
+        case "parent":
+        const parentStudents = await prisma.student.findMany({
+          select: { id: true, name: true, surname: true },
+        });
+        relatedData = { students: parentStudents };
+        break;
+        case "lesson":
+        const lessonSubjects = await prisma.subject.findMany({
+          select: { id: true, name: true },
+        });
+        const lessonTeachers = await prisma.teacher.findMany({
+          select: { id: true, name: true, surname: true },
+        });
+        relatedData = { subjects: lessonSubjects, teachers: lessonTeachers };
+        break;
       case "exam":
         const examLessons = await prisma.lesson.findMany({
           where: {

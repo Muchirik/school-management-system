@@ -3,6 +3,7 @@ import BigCalendarContainer from "@/components/BigCalendarContainer";
 import FormContainer from "@/components/FormContainer";
 import Performance from "@/components/Performance";
 import StudentAttendanceCard from "@/components/StudentAttendanceCard";
+import FeeManagement from "@/components/FeeManagement";
 import prisma from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { Class, Student } from "@prisma/client";
@@ -41,7 +42,7 @@ const SingleStudentPage = async ({
         {/* TOP */}
         <div className="flex flex-col lg:flex-row gap-4">
           {/* USER INFO CARD */}
-          <div className="bg-lamaSky py-6 px-4 rounded-md flex-1 flex gap-4">
+          <div className="bg-kenSky py-6 px-4 rounded-md flex-1 flex gap-4">
             <div className="w-1/3">
               <Image
                 src={student.img || "/noAvatar.png"}
@@ -111,7 +112,7 @@ const SingleStudentPage = async ({
               />
               <div className="">
                 <h1 className="text-xl font-semibold">
-                  {student.class.name.charAt(0)}th
+                  {student.class.name.charAt(0)}nd
                 </h1>
                 <span className="text-sm text-gray-400">Grade</span>
               </div>
@@ -160,13 +161,13 @@ const SingleStudentPage = async ({
           <h1 className="text-xl font-semibold">Shortcuts</h1>
           <div className="mt-4 flex gap-4 flex-wrap text-xs text-gray-500">
             <Link
-              className="p-3 rounded-md bg-lamaSkyLight"
+              className="p-3 rounded-md bg-kenSkyLight"
               href={`/list/lessons?classId=${student.class.id}`}
             >
               Student&apos;s Lessons
             </Link>
             <Link
-              className="p-3 rounded-md bg-lamaPurpleLight"
+              className="p-3 rounded-md bg-kenPurpleLight"
               href={`/list/teachers?classId=${student.class.id}`}
             >
               Student&apos;s Teachers
@@ -178,13 +179,13 @@ const SingleStudentPage = async ({
               Student&apos;s Exams
             </Link>
             <Link
-              className="p-3 rounded-md bg-lamaSkyLight"
+              className="p-3 rounded-md bg-kenSkyLight"
               href={`/list/assignments?classId=${student.class.id}`}
             >
               Student&apos;s Assignments
             </Link>
             <Link
-              className="p-3 rounded-md bg-lamaYellowLight"
+              className="p-3 rounded-md bg-kenYellowLight"
               href={`/list/results?studentId=${student.id}`}
             >
               Student&apos;s Results
@@ -192,6 +193,9 @@ const SingleStudentPage = async ({
           </div>
         </div>
         <Performance />
+        <Suspense fallback="Loading fees...">
+          <FeeManagement studentId={student.id} />
+        </Suspense>
         <Announcements />
       </div>
     </div>

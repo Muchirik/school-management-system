@@ -7,14 +7,20 @@ const AttendanceChartContainer = async () => {
   const dayOfWeek = today.getDay();
   const daysSinceMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
 
+  // Start of last Monday (00:00:00)
   const lastMonday = new Date(today);
-
   lastMonday.setDate(today.getDate() - daysSinceMonday);
+  lastMonday.setHours(0, 0, 0, 0);
+
+  // End of today (23:59:59)
+  const endOfToday = new Date(today);
+  endOfToday.setHours(23, 59, 59, 999);
 
   const resData = await prisma.attendance.findMany({
     where: {
       date: {
         gte: lastMonday,
+        lte: endOfToday,
       },
     },
     select: {
@@ -36,17 +42,29 @@ const AttendanceChartContainer = async () => {
       Fri: { present: 0, absent: 0 },
     };
 
-  resData.forEach((item) => {
-    const itemDate = new Date(item.date);
-    const dayOfWeek = itemDate.getDay();
-    
+  interface AttendanceRecord {
+    date: Date;
+    present: boolean;
+  }
+
+  interface AttendanceMap {
+    [key: string]: {
+      present: number;
+      absent: number;
+    };
+  }
+
+  (resData as AttendanceRecord[]).forEach((item: AttendanceRecord) => {
+    const itemDate: Date = new Date(item.date);
+    const dayOfWeek: number = itemDate.getDay();
+
     if (dayOfWeek >= 1 && dayOfWeek <= 5) {
-      const dayName = daysOfWeek[dayOfWeek - 1];
+      const dayName: string = daysOfWeek[dayOfWeek - 1];
 
       if (item.present) {
-        attendanceMap[dayName].present += 1;
+        (attendanceMap as AttendanceMap)[dayName].present += 1;
       } else {
-        attendanceMap[dayName].absent += 1;
+        (attendanceMap as AttendanceMap)[dayName].absent += 1;
       }
     }
   });
@@ -63,7 +81,7 @@ const AttendanceChartContainer = async () => {
         <h1 className="text-lg font-semibold">Attendance</h1>
         <Image src="/moreDark.png" alt="" width={20} height={20} />
       </div>
-      <AttendanceChart data={data}/>
+      <AttendanceChart data={data} />
     </div>
   );
 };

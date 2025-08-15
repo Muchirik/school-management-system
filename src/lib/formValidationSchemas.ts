@@ -86,4 +86,34 @@ export const examSchema = z.object({
   lessonId: z.coerce.number({ message: "Lesson is required!" }),
 });
 
+export const examSchemaWithId = examSchema.extend({
+  id: z.coerce.number().min(1, { message: "Id is required!" }),
+});
+
+
 export type ExamSchema = z.infer<typeof examSchema>;
+
+
+export const parentSchema = z.object({
+  id: z.string().optional(),
+  username: z
+    .string()
+    .min(4, { message: "Username must be atleast 4 characters long!" }),
+  name: z.string().min(1, { message: "First name is required!" }),
+  password: z
+    .string()
+    .min(8, { message: "Password must be at least 8 characters long!" })
+    .optional()
+    .or(z.literal("")),
+  surname: z.string().min(1, { message: "Surname is required!" }),
+  email: z.string().email({ message: "Invalid email address!" }),
+  phone: z.string(),
+  address: z.string(),
+  img: z.string().optional(),
+  students: z.array(z.string()).optional(), // student ids
+  bloodType: z.string().min(1, { message: "Blood Type is required!" }),
+  birthday: z.coerce.date({ message: "Birthday is required!" }),
+  sex: z.enum(["MALE", "FEMALE"]),
+});
+
+export type ParentSchema = z.infer<typeof parentSchema>;

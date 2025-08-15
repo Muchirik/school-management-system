@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import {
   ClassSchema,
   ExamSchema,
+  ParentSchema,
   StudentSchema,
   SubjectSchema,
   TeacherSchema,
@@ -246,6 +247,102 @@ export const deleteTeacher = async (
     return { success: false, error: true };
   }
 };
+
+// Create Parent
+export const createParent = async (
+  currentState: any, data: ParentSchema
+) => {
+  try {
+    const user = await clerkClient.users.createUser({
+      username: data.username,
+      password: data.password,
+      firstName: data.name,
+      lastName: data.surname,
+      publicMetadata: { role: "parent" },
+    });
+    await prisma.parent.create({
+      data: {
+        username: data.username,
+        name: data.name,
+        surname: data.surname,
+        email: data.email,
+        phone: data.phone,
+        address: data.address,
+        bloodType: data.bloodType,
+        img: data.img || null,
+        birthday: data.birthday,
+        sex: data.sex,
+        students: {
+          connect: data.students?.map((studentId: string) => ({
+            id: studentId,
+          })),
+        },
+        id: user.id, // Use the user ID from Clerk
+      },
+    });
+    // revalidatePath("/list/parents");
+    return { success: true, error: false };
+  } catch (err) {
+    console.log(err);
+    return { success: false, error: true };
+  }
+};
+
+// Update Parent
+export const updateParent = async (
+  currentState: CurrentState,
+  data: ParentSchema) => {
+    try {
+      await prisma.parent.update ({
+        where: { id: data.id },
+        data: {
+          username: data.username,
+          ...(data.password !== "" && { password: data.password }),
+          name: data.name,
+          surname: data.surname,
+          email: data.email,
+          phone: data.phone,
+          address: data.address,
+          bloodType: data.bloodType,
+          img: data.img || null,
+          birthday: data.birthday,
+          sex: data.sex,
+          students: {
+            set: data.students?.map((studentId: string) => ({
+              id: studentId,
+            })),
+          },
+        }
+      });
+      return { success: true, error: false };
+    } catch (err) {
+      console.log(err);
+      return { success: false, error: true };
+    }
+  }
+
+  // Delete Parent
+  export const deleteParent = async (
+    currentState: CurrentState,
+    data: FormData
+  ) => {
+    const id = data.get("id") as string;
+    try {
+      await clerkClient.users.deleteUser(id);
+
+      await prisma.parent.delete({
+        where: {
+          id: id,
+        }
+      })
+      // revalidatePath("/list/parents");
+      return { success: true, error: false };
+    } catch (err) {
+      console.log(err);
+      return { success: false, error: true };
+    }
+
+  }
 
 export const createStudent = async (
   currentState: CurrentState,

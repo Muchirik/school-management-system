@@ -15,63 +15,63 @@ import {
 const data = [
   {
     name: "Jan",
-    income: 4000,
-    expense: 2400,
+    paid: 4000,
+    unpaid: 2400,
   },
   {
     name: "Feb",
-    income: 3000,
-    expense: 1398,
+    paid: 3000,
+    unpaid: 1398,
   },
   {
     name: "Mar",
-    income: 2000,
-    expense: 9800,
+    paid: 2000,
+    unpaid: 9800,
   },
   {
     name: "Apr",
-    income: 2780,
-    expense: 3908,
+    paid: 2780,
+    unpaid: 3908,
   },
   {
     name: "May",
-    income: 1890,
-    expense: 4800,
+    paid: 1890,
+    unpaid: 4800,
   },
   {
     name: "Jun",
-    income: 2390,
-    expense: 3800,
+    paid: 2390,
+    unpaid: 3800,
   },
   {
     name: "Jul",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
   {
     name: "Aug",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
   {
     name: "Sep",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
   {
     name: "Oct",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
   {
     name: "Nov",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
   {
     name: "Dec",
-    income: 3490,
-    expense: 4300,
+    paid: 3490,
+    unpaid: 4300,
   },
 ];
 
@@ -79,7 +79,7 @@ const FinanceChart = () => {
   return (
     <div className="bg-white rounded-xl w-full h-full p-4">
       <div className="flex justify-between items-center">
-        <h1 className="text-lg font-semibold">Finance</h1>
+        <h1 className="text-lg md:text-2xl font-semibold">Fee</h1>
         <Image src="/moreDark.png" alt="" width={20} height={20} />
       </div>
       <ResponsiveContainer width="100%" height="90%">
@@ -103,7 +103,8 @@ const FinanceChart = () => {
             tickMargin={10}
           />
           <YAxis axisLine={false} tick={{ fill: "#d1d5db" }} tickLine={false}  tickMargin={20}/>
-          <Tooltip />
+          {/* // styled tooltip */}
+          <Tooltip  />
           <Legend
             align="center"
             verticalAlign="top"
@@ -111,11 +112,11 @@ const FinanceChart = () => {
           />
           <Line
             type="monotone"
-            dataKey="income"
+            dataKey="paid"
             stroke="#C3EBFA"
             strokeWidth={5}
           />
-          <Line type="monotone" dataKey="expense" stroke="#CFCEFF" strokeWidth={5}/>
+          <Line type="monotone" dataKey="unpaid" stroke="#CFCEFF" strokeWidth={5}/>
         </LineChart>
       </ResponsiveContainer>
     </div>
